@@ -64,23 +64,25 @@
       }
     }
 
-    function resolveSvgMarkup(icon, color) {
-      let raw = icon.svg_code || '';
-      // 固定色がある場合も色変更できるように置換（必要に応じて調整）
-      raw = raw.replace(/fill="(?!none)[^"]*"/gi, 'fill="currentColor"');
-      raw = raw.replace(/stroke="(?!none)[^"]*"/gi, 'stroke="currentColor"');
-      if (!/currentColor/i.test(raw) && !/fill=/i.test(raw)) {
-        raw = raw.replace('<svg', '<svg fill="currentColor"');
-      }
-      const wrapper = document.createElement('div');
-      wrapper.innerHTML = raw;
-      const svg = wrapper.querySelector('svg');
-      if (!svg) return '';
-      svg.setAttribute('width', '48');
-      svg.setAttribute('height', '48');
-      svg.style.color = color;
-      return svg.outerHTML;
-    }
+function resolveSvgMarkup(icon, color) {
+  const raw = (icon.svg_code || '').trim();
+  if (!raw) return '';
+
+  const wrapper = document.createElement('div');
+  wrapper.innerHTML = raw;
+  const svg = wrapper.querySelector('svg');
+  if (!svg) return '';
+
+  // セキュリティ対策：念のため危険なタグ/属性を除去
+  svg.querySelectorAll('script').forEach(el => el.remove());
+
+  svg.setAttribute('width', '48');
+  svg.setAttribute('height', '48');
+  if (color) {
+    svg.style.color = color;
+  }
+  return svg.outerHTML;
+}
 
     function downloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
