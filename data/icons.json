@@ -1,12 +1,15 @@
+
+icons.json
+100%
 {
   "meta": {
     "version": "1.0.0",
-    "generated_at": "2026-12-30T04:56:57.062Z",
-    "count": 1
+    "generated_at": "2026-12-30T07:01:10.680Z",
+    "count": 2
   },
   "icons": [
     {
-      "id": "ic-home-outline",
+      "id": "ic-home",
       "name": "ホーム",
       "category": "UI",
       "tags": [
@@ -16,6 +19,19 @@
         "家",
         "トップ"
       ],
+      "svg_code": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"24\" height=\"24\" fill=\"white\"/>\n<path d=\"M7 11H18V20H7V11Z\" fill=\"#D9D9D9\"/>\n<path d=\"M12.5 4L20 11H5L12.5 4Z\" fill=\"#D9D9D9\"/>\n<rect x=\"15\" y=\"4\" width=\"3\" height=\"6\" fill=\"#D9D9D9\"/>\n</svg>",
+      "svg_path": "icons/ic-home-outline.svg",
+      "license": "MIT",
+      "updated_at": "2026-12-30"
+    },
+    {
+      "id": "ic-arrow",
+      "name": "矢印",
+      "category": "UI",
+      "tags": [
+        "arrow",
+        "矢印"
+      ],
       "svg_code": "<svg ...>...</svg>",
       "svg_path": "icons/ic-home-outline.svg",
       "license": "MIT",
@@ -23,3 +39,4 @@
     }
   ]
 }
+icons.json を表示しています。
