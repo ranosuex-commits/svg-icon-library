@@ -1,13 +1,13 @@
 {
   "meta": {
     "version": "1.0.0",
-    "generated_at": "2026-12-30T07:21:28.939Z",
+    "generated_at": "2026-12-30T07:26:31.720Z",
     "count": 2
   },
   "icons": [
     {
-      "id": "ic-home-outline",
-      "name": "ホーム（アウトライン）",
+      "id": "ic-home",
+      "name": "ホーム",
       "category": "UI",
       "tags": [
         "home",
@@ -16,21 +16,21 @@
         "家",
         "トップ"
       ],
-      "svg_code": "<svg width=\"15\" height=\"16\" viewBox=\"0 0 15 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M2 7H13V16H2V7Z\" fill=\"#73B1E8\"/>\n<path d=\"M7.5 0L15 7H0L7.5 0Z\" fill=\"#73B1E8\"/>\n<rect x=\"10\" width=\"3\" height=\"6\" fill=\"#73B1E8\"/>\n</svg>",
-      "svg_path": "icons/ic-home-outline.svg",
+      "svg_code": "<svg width=\"15\" height=\"16\" viewBox=\"0 0 15 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M2 6H13V16H2V6Z\" fill=\"#73B1E8\"/>\n<path d=\"M7.5 0L15 7H0L7.5 0Z\" fill=\"#73B1E8\"/>\n<rect x=\"10\" width=\"3\" height=\"6\" fill=\"#73B1E8\"/>\n</svg>",
+      "svg_path": "icons/ic-home.svg",
       "license": "MIT",
       "updated_at": "2026-12-30"
     },
     {
-      "id": "ic-arrow-outline",
-      "name": "矢印（アウトライン）",
+      "id": "ic-arrow",
+      "name": "矢印",
       "category": "UI",
       "tags": [
         "arrow",
         "矢印"
       ],
       "svg_code": "<svg ...>...</svg>",
-      "svg_path": "icons/ic-home-outline.svg",
+      "svg_path": "icons/ic-home.svg",
       "license": "MIT",
       "updated_at": "2026-12-30"
     }
