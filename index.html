@@ -8,7 +8,12 @@
     :root { --icon-color: #73B1E8; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; }
     body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: #0f172a; }
     header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    input, select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    input[type="search"], select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    .color-control { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 14px; }
+    input[type="color"] { width: 32px; height: 28px; padding: 0; border: none; background: transparent; cursor: pointer; }
+    .color-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #334155; min-width: 72px; }
+    .copy-btn { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: #f8fafc; cursor: pointer; font-size: 12px; }
+    .copy-btn:hover { background: #e2e8f0; }
     main { max-width: 1120px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .preview { height: 64px; display: grid; place-items: center; color: var(--icon-color); }
@@ -16,8 +21,8 @@
     .name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .meta { font-size: 11px; color: #64748b; }
     .actions { display: flex; gap: 6px; }
-    button { flex: 1; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; cursor: pointer; font-size: 12px; }
-    button:hover { background: #f1f5f9; }
+    .actions button { flex: 1; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: #fff; cursor: pointer; font-size: 12px; }
+    .actions button:hover { background: #f1f5f9; }
   </style>
 </head>
 <body>
@@ -26,10 +31,12 @@
     <select id="categorySelect">
       <option value="">全カテゴリ</option>
     </select>
-    <label style="display:flex;align-items:center;gap:6px;font-size:14px;">
-      色
+    <div class="color-control">
+      <label for="colorPicker">色</label>
       <input id="colorPicker" type="color" value="#73B1E8" />
-    </label>
+      <span id="colorCode" class="color-code">#73B1E8</span>
+      <button id="copyColorBtn" type="button" class="copy-btn">コピー</button>
+    </div>
     <span id="countLabel" class="meta"></span>
   </header>
 
@@ -44,9 +51,18 @@
     const searchInput = document.getElementById('searchInput');
     const categorySelect = document.getElementById('categorySelect');
     const colorPicker = document.getElementById('colorPicker');
+    const colorCode = document.getElementById('colorCode');
+    const copyColorBtn = document.getElementById('copyColorBtn');
     const countLabel = document.getElementById('countLabel');
 
+    function syncColorUI() {
+      colorPicker.value = currentColor;
+      colorCode.textContent = currentColor.toUpperCase();
+      document.documentElement.style.setProperty('--icon-color', currentColor);
+    }
+
     async function init() {
+      syncColorUI();
       const res = await fetch(DATA_URL);
       const data = await res.json();
       allIcons = Array.isArray(data.icons) ? data.icons : [];
@@ -73,7 +89,6 @@
       const svg = wrapper.querySelector('svg');
       if (!svg) return '';
 
-      // セキュリティ対策：scriptタグやon*イベント属性を除去
       svg.querySelectorAll('script').forEach(el => el.remove());
       svg.querySelectorAll('*').forEach(el => {
         for (const attr of [...el.attributes]) {
@@ -81,7 +96,6 @@
         }
       });
 
-      // カラーピッカーの色を反映（none は維持）
       if (color) {
         svg.style.color = color;
         const targets = [svg, ...svg.querySelectorAll('*')];
@@ -190,12 +204,26 @@
       }
     }
 
+    function handleColorChange(e) {
+      currentColor = e.target.value;
+      syncColorUI();
+      render();
+    }
+
     searchInput.addEventListener('input', render);
     categorySelect.addEventListener('change', render);
-    colorPicker.addEventListener('input', e => {
-      currentColor = e.target.value;
-      document.documentElement.style.setProperty('--icon-color', currentColor);
-      render();
+    colorPicker.addEventListener('input', handleColorChange);
+    colorPicker.addEventListener('change', handleColorChange);
+
+    copyColorBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(currentColor.toUpperCase());
+        copyColorBtn.textContent = 'コピー済';
+        setTimeout(() => { copyColorBtn.textContent = 'コピー'; }, 1200);
+      } catch {
+        copyColorBtn.textContent = '失敗';
+        setTimeout(() => { copyColorBtn.textContent = 'コピー'; }, 1200);
+      }
     });
 
     init().catch(err => {
