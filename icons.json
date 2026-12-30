@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "generated_at": "2026-12-30T04:56:57.062Z",
+    "count": 1
+  },
+  "icons": [
+    {
+      "id": "ic-home-outline",
+      "name": "ホーム",
+      "category": "UI",
+      "tags": [
+        "home",
+        "house",
+        "top",
+        "家",
+        "トップ"
+      ],
+      "svg_code": "<svg ...>...</svg>",
+      "svg_path": "icons/ic-home-outline.svg",
+      "license": "MIT",
+      "updated_at": "2026-12-30"
+    }
+  ]
+}
