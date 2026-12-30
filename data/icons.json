@@ -1,108 +1,38 @@
-// ===== 設定項目 =====
-const SVG_FOLDER_ID = 'ここにSVGを入れるフォルダのIDを貼る';
-const SHEET_NAME = 'icons'; // シート名が違う場合は変更してください
-// ====================
-
-/**
- * 指定フォルダ内のSVGファイルを読み込み、iconsシートに自動登録/更新する
- */
-function importSvgsFromDrive() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName(SHEET_NAME);
-  if (!sheet) {
-    SpreadsheetApp.getUi().alert(`シート「${SHEET_NAME}」が見つかりません。`);
-    return;
-  }
-
-  // 1行目（ヘッダー）から列の位置を自動判定
-  const values = sheet.getDataRange().getValues();
-  if (values.length === 0) {
-    SpreadsheetApp.getUi().alert('シートの1行目にヘッダーがありません。');
-    return;
-  }
-  const headers = values[0].map(h => String(h).trim());
-  const col = name => headers.indexOf(name);
-
-  const idCol = col('id');
-  const svgCodeCol = col('svg_code');
-  const svgPathCol = col('svg_path');
-  const nameCol = col('name');
-  const categoryCol = col('category');
-  const licenseCol = col('license');
-  const publishedCol = col('published');
-  const updatedCol = col('updated_at');
-
-  if (idCol === -1 || svgCodeCol === -1) {
-    SpreadsheetApp.getUi().alert('1行目に「id」列と「svg_code」列が必要です。');
-    return;
-  }
-
-  // 既存IDの行番号をマップ化（2行目以降）
-  const idToRow = new Map();
-  for (let r = 1; r < values.length; r++) {
-    const existingId = String(values[r][idCol] || '').trim();
-    if (existingId) idToRow.set(existingId, r + 1); // シートの行番号は1始まり
-  }
-
-  const folder = DriveApp.getFolderById(SVG_FOLDER_ID);
-  const files = folder.getFiles();
-  const today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd');
-
-  let addedCount = 0;
-  let updatedCount = 0;
-
-  while (files.hasNext()) {
-    const file = files.next();
-    const fileName = file.getName();
-    if (!/\.svg$/i.test(fileName)) continue;
-
-    // 拡張子 .svg を除いたファイル名を id にする（例: ic-home-001.svg → ic-home-001）
-    const id = fileName.replace(/\.svg$/i, '').trim();
-    const rawSvgCode = file.getBlob().getDataAsString('UTF-8').trim();
-    const svgCode = stripBackgroundRect(rawSvgCode);
-
-    if (idToRow.has(id)) {
-      // 既存IDがあれば svg_code と updated_at を上書き更新
-      const rowNum = idToRow.get(id);
-      sheet.getRange(rowNum, svgCodeCol + 1).setValue(svgCode);
-      if (svgPathCol !== -1) sheet.getRange(rowNum, svgPathCol + 1).setValue(`icons/${fileName}`);
-      if (updatedCol !== -1) sheet.getRange(rowNum, updatedCol + 1).setValue(today);
-      updatedCount++;
-    } else {
-      // 新規IDなら末尾に行を追加
-      const newRow = new Array(headers.length).fill('');
-      newRow[idCol] = id;
-      newRow[svgCodeCol] = svgCode;
-      if (svgPathCol !== -1) newRow[svgPathCol] = `icons/${fileName}`;
-      if (nameCol !== -1) newRow[nameCol] = id; // 仮の名前（あとで日本語名に直せばOK）
-      if (categoryCol !== -1) newRow[categoryCol] = 'UI';
-      if (licenseCol !== -1) newRow[licenseCol] = 'MIT';
-      if (publishedCol !== -1) newRow[publishedCol] = false; // 確認後にチェックを入れる運用なら false
-      if (updatedCol !== -1) newRow[updatedCol] = today;
-
-      sheet.appendRow(newRow);
-      idToRow.set(id, sheet.getLastRow());
-      addedCount++;
+{
+  "meta": {
+    "version": "1.0.0",
+    "generated_at": "2026-12-30T08:47:32.301Z",
+    "count": 2
+  },
+  "icons": [
+    {
+      "id": "ic-home-001",
+      "name": "ホーム",
+      "category": "UI",
+      "tags": [
+        "home",
+        "house",
+        "top",
+        "家",
+        "トップ"
+      ],
+      "svg_code": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"24\" height=\"24\" fill=\"white\"/>\n<path d=\"M11.6707 4.2881C11.8593 4.12315 12.1407 4.12315 12.3293 4.2881L18.9985 10.1237C19.346 10.4277 19.131 11 18.6693 11H5.33072C4.86904 11 4.65402 10.4277 5.00147 10.1237L11.6707 4.2881Z\" fill=\"black\"/>\n<rect x=\"14\" y=\"4\" width=\"3\" height=\"6\" rx=\"0.5\" fill=\"black\"/>\n<path d=\"M17 18.5C17 18.7761 16.7761 19 16.5 19H14.5C14.2239 19 14 18.7761 14 18.5V16.5C14 16.2239 13.7761 16 13.5 16H10.5C10.2239 16 10 16.2239 10 16.5V18.5C10 18.7761 9.77614 19 9.5 19H7.5C7.22386 19 7 18.7761 7 18.5V10.5C7 10.2239 7.22386 10 7.5 10H16.5C16.7761 10 17 10.2239 17 10.5V18.5Z\" fill=\"black\"/>\n</svg>",
+      "svg_path": "icons/ic-home-001.svg",
+      "license": "MIT",
+      "updated_at": "2026-12-30"
+    },
+    {
+      "id": "ic-arrow-top-001",
+      "name": "矢印（上）",
+      "category": "UI",
+      "tags": [
+        "arrow",
+        "矢印"
+      ],
+      "svg_code": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"24\" height=\"24\" fill=\"white\"/>\n<path d=\"M11.6464 4.35355C11.8417 4.15829 12.1583 4.15829 12.3536 4.35355L18.1464 10.1464C18.4614 10.4614 18.2383 11 17.7929 11H6.20711C5.76165 11 5.53857 10.4614 5.85355 10.1464L11.6464 4.35355Z\" fill=\"black\"/>\n<path d=\"M15 18.5C15 18.7761 14.7761 19 14.5 19H9.5C9.22386 19 9 18.7761 9 18.5V10.5C9 10.2239 9.22386 10 9.5 10H14.5C14.7761 10 15 10.2239 15 10.5V18.5Z\" fill=\"black\"/>\n</svg>",
+      "svg_path": "icons/ic-arrow-top-001.svg",
+      "license": "MIT",
+      "updated_at": "2026-12-30"
     }
-  }
-
-  SpreadsheetApp.getUi().alert(
-    `SVGの取り込みが完了しました。\n新規追加: ${addedCount} 件\n上書き更新: ${updatedCount} 件`
-  );
-}
-
-/**
- * 背景用の全面/白系 <rect> を除去する
- */
-function stripBackgroundRect(svgCode) {
-  return String(svgCode || '')
-    .replace(
-      /<rect\b[^>]*\bfill=["']?(?:white|#fff|#ffffff)["']?[^>]*\/?>/gi,
-      ''
-    )
-    .replace(
-      /<rect\b[^>]*\bwidth=["']?24["']?[^>]*\bheight=["']?24["']?[^>]*\/?>/gi,
-      ''
-    )
-    .trim();
+  ]
 }
