@@ -28,7 +28,7 @@
     </select>
     <label style="display:flex;align-items:center;gap:6px;font-size:14px;">
       色
-      <input id="colorPicker" type="color" value="#111827" />
+      <input id="colorPicker" type="color" value="#73B1E8" />
     </label>
     <span id="countLabel" class="meta"></span>
   </header>
@@ -38,7 +38,7 @@
   <script>
     const DATA_URL = './data/icons.json';
     let allIcons = [];
-    let currentColor = '#111827';
+    let currentColor = '#73B1E8';
 
     const grid = document.getElementById('grid');
     const searchInput = document.getElementById('searchInput');
@@ -64,25 +64,43 @@
       }
     }
 
-function resolveSvgMarkup(icon, color) {
-  const raw = (icon.svg_code || '').trim();
-  if (!raw) return '';
+    function resolveSvgMarkup(icon, color) {
+      const raw = (icon.svg_code || '').trim();
+      if (!raw) return '';
 
-  const wrapper = document.createElement('div');
-  wrapper.innerHTML = raw;
-  const svg = wrapper.querySelector('svg');
-  if (!svg) return '';
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = raw;
+      const svg = wrapper.querySelector('svg');
+      if (!svg) return '';
 
-  // セキュリティ対策：念のため危険なタグ/属性を除去
-  svg.querySelectorAll('script').forEach(el => el.remove());
+      // セキュリティ対策：scriptタグやon*イベント属性を除去
+      svg.querySelectorAll('script').forEach(el => el.remove());
+      svg.querySelectorAll('*').forEach(el => {
+        for (const attr of [...el.attributes]) {
+          if (/^on/i.test(attr.name)) el.removeAttribute(attr.name);
+        }
+      });
 
-  svg.setAttribute('width', '48');
-  svg.setAttribute('height', '48');
-  if (color) {
-    svg.style.color = color;
-  }
-  return svg.outerHTML;
-}
+      // カラーピッカーの色を反映（none は維持）
+      if (color) {
+        svg.style.color = color;
+        const targets = [svg, ...svg.querySelectorAll('*')];
+        for (const el of targets) {
+          const fill = el.getAttribute('fill');
+          if (fill && fill.toLowerCase() !== 'none') {
+            el.setAttribute('fill', color);
+          }
+          const stroke = el.getAttribute('stroke');
+          if (stroke && stroke.toLowerCase() !== 'none') {
+            el.setAttribute('stroke', color);
+          }
+        }
+      }
+
+      svg.setAttribute('width', '48');
+      svg.setAttribute('height', '48');
+      return svg.outerHTML;
+    }
 
     function downloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
