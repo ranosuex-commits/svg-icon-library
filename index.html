@@ -9,8 +9,9 @@
     body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: #0f172a; }
     header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
     input[type="search"], select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
-    .color-control { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 14px; }
-    input[type="color"] { width: 32px; height: 28px; padding: 0; border: none; background: transparent; cursor: pointer; }
+    .color-control { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 14px; position: relative; }
+    .color-swatch { width: 22px; height: 22px; border-radius: 5px; border: 1px solid rgba(15, 23, 42, 0.2); background: var(--icon-color); cursor: pointer; flex-shrink: 0; }
+    .color-picker-hidden { position: absolute; width: 22px; height: 22px; left: 34px; opacity: 0; pointer-events: none; }
     .color-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #334155; min-width: 72px; }
     .copy-btn { padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: #f8fafc; cursor: pointer; font-size: 12px; }
     .copy-btn:hover { background: #e2e8f0; }
@@ -32,8 +33,9 @@
       <option value="">全カテゴリ</option>
     </select>
     <div class="color-control">
-      <label for="colorPicker">色</label>
-      <input id="colorPicker" type="color" value="#73B1E8" />
+      <span>色</span>
+      <button id="colorSwatch" type="button" class="color-swatch" aria-label="色を選択"></button>
+      <input id="colorPicker" type="color" value="#73B1E8" class="color-picker-hidden" tabindex="-1" />
       <span id="colorCode" class="color-code">#73B1E8</span>
       <button id="copyColorBtn" type="button" class="copy-btn">コピー</button>
     </div>
@@ -50,6 +52,7 @@
     const grid = document.getElementById('grid');
     const searchInput = document.getElementById('searchInput');
     const categorySelect = document.getElementById('categorySelect');
+    const colorSwatch = document.getElementById('colorSwatch');
     const colorPicker = document.getElementById('colorPicker');
     const colorCode = document.getElementById('colorCode');
     const copyColorBtn = document.getElementById('copyColorBtn');
@@ -57,6 +60,7 @@
 
     function syncColorUI() {
       colorPicker.value = currentColor;
+      colorSwatch.style.backgroundColor = currentColor;
       colorCode.textContent = currentColor.toUpperCase();
       document.documentElement.style.setProperty('--icon-color', currentColor);
     }
@@ -210,6 +214,7 @@
       render();
     }
 
+    colorSwatch.addEventListener('click', () => colorPicker.click());
     searchInput.addEventListener('input', render);
     categorySelect.addEventListener('change', render);
     colorPicker.addEventListener('input', handleColorChange);
